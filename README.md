@@ -1,4 +1,4 @@
-# seasons
+# seasons-js
 
 Add lightweight, zero-dependency seasonal decorations to any website.
 **v0.1** ships with the **winter** season (snow caps, twinkling string lights, pixel-art footer scene, and optional falling snow) plus a plugin API for adding `spring`, `summer`, `autumn`, `halloween`, and more later.
@@ -32,13 +32,13 @@ Every effect works via `targets: { ... }` or HTML `data-seasons="..."` attribute
 ## Install
 
 ```bash
-npm install seasons
+npm install seasons-js
 ```
 
 ## Quick Start
 
 ```ts
-import { seasons } from "seasons";
+import { seasons } from "seasons-js";
 
 const instance = seasons.start({
   season: "winter",
@@ -72,7 +72,7 @@ seasons.start({ season: "winter" });
 ### CDN / Plain HTML
 
 ```html
-<script src="https://unpkg.com/seasons/dist/seasons.global.js"></script>
+<script src="https://unpkg.com/seasons-js/dist/seasons.global.js"></script>
 <script>
   const instance = window.seasons.start({
     season: "winter",
@@ -101,7 +101,7 @@ seasons.start({ season: "winter" });
 ## React Usage
 
 ```tsx
-import { Seasons, useSeasons } from "seasons/react";
+import { Seasons, useSeasons } from "seasons-js/react";
 
 // Component form
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -136,7 +136,7 @@ export function App() {
 Implement the `Season` interface and register it with `registerSeason`:
 
 ```ts
-import { registerSeason, seasons, type Season } from "seasons";
+import { registerSeason, seasons, type Season } from "seasons-js";
 
 const autumn: Season = {
   name: "autumn",

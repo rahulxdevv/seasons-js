@@ -1,5 +1,5 @@
 {
-  "name": "seasons",
+  "name": "seasons-js",
   "version": "0.1.0",
   "description": "Lightweight, framework-agnostic seasonal decorations for any website. Ships with winter effects (snow caps, string lights, pixel footer scene, optional snowfall) and a plugin API for adding more seasons.",
   "type": "module",
