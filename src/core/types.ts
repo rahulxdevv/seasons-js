@@ -1,0 +1,87 @@
+export type Cleanup = () => void;
+
+export type TargetInput =
+  | string
+  | Element
+  | ArrayLike<Element>
+  | Array<string | Element>
+  | null
+  | undefined;
+
+export interface SeasonTargets {
+  snowCap?: TargetInput;
+  lights?: TargetInput;
+  scene?: TargetInput;
+  icicles?: TargetInput;
+  frost?: TargetInput;
+  frozen?: TargetInput;
+  santaHat?: TargetInput;
+  sparkles?: TargetInput;
+  edgeNature?: TargetInput;
+  [effect: string]: TargetInput;
+}
+
+export interface SeasonsOptions {
+  /** Season plugin name to mount (defaults to `"winter"`). */
+  season?: string;
+  /** CSS selectors or DOM elements mapped to effect names. */
+  targets?: SeasonTargets;
+  /** Enable the optional fixed pixel snowfall canvas overlay (defaults to `false`). */
+  snowfall?: boolean;
+  /** Colors cycled across string light bulbs. */
+  lightColors?: string[];
+  /** Base z-index for injected decorations (defaults to `10`). */
+  zIndex?: number;
+  /** Seed for deterministic procedural decoration layout (defaults to `42`). */
+  seed?: number | string;
+  /** Whether to also scan `[data-seasons]` attributes (defaults to `true`). */
+  useDataAttributes?: boolean;
+  /** Optional root container for selector/data-attribute queries (defaults to `document`). */
+  root?: ParentNode;
+  /** Extra options passed through to custom season plugins. */
+  [key: string]: any;
+}
+
+export interface NormalizedOptions {
+  season: string;
+  targets: SeasonTargets;
+  snowfall: boolean;
+  lightColors: string[];
+  zIndex: number;
+  seed: number;
+  useDataAttributes: boolean;
+  root?: ParentNode;
+  raw: SeasonsOptions;
+}
+
+export interface MountContext {
+  doc: Document;
+  win: Window;
+  root: ParentNode;
+  reducedMotion: boolean;
+  /** Inject (or reuse) the single scoped `.sns-` stylesheet. */
+  injectStyles(css: string): Cleanup;
+  /** Register a cleanup callback executed on `stop()`. */
+  addCleanup(fn: Cleanup): void;
+  /** Resolve a target input into unique Elements. */
+  resolveTargets(input: TargetInput): Element[];
+  /** Read all elements with matching `data-seasons` effect token. */
+  getDataAttributeTargets(token: string): Element[];
+  /** Ensure a host element establishes a positioning context; restored on cleanup. */
+  ensurePositioned(el: Element): Cleanup;
+  /** Subscribe to an element's size changes via ResizeObserver (with fallback). */
+  observeResize(el: Element, cb: (rect: DOMRectReadOnly) => void): Cleanup;
+  /** Create a deterministic PRNG seeded from the instance seed + optional salt. */
+  createRng(salt?: string | number): () => number;
+}
+
+export interface Season {
+  name: string;
+  mount(ctx: MountContext, options: NormalizedOptions): Cleanup;
+}
+
+export interface SeasonsInstance {
+  readonly season: string;
+  readonly active: boolean;
+  stop(): void;
+}
