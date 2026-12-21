@@ -1,4 +1,11 @@
 export { getSeason, listSeasons, registerSeason, seasons, start } from "./core/engine";
+export {
+  EXTRAS_CSS,
+  mountBorderGlow,
+  mountCursorTrail,
+  mountRibbon,
+  mountSharedExtras,
+} from "./core/extras";
 export { createSeededRandom, deriveSeed, hashSeed } from "./core/random";
 export {
   DEFAULT_LIGHT_COLORS,
@@ -19,7 +26,15 @@ export type {
   SeasonsOptions,
   TargetInput,
 } from "./core/types";
-export { autumnSeason, springSeason, summerSeason, winterSeason } from "./seasons";
+export {
+  autumnSeason,
+  christmasSeason,
+  halloweenSeason,
+  rainySeason,
+  springSeason,
+  summerSeason,
+  winterSeason,
+} from "./seasons";
 export {
   buildIciclesLayout,
   buildSceneLayout,
@@ -44,3 +59,21 @@ export {
   buildLeafCapColumns,
   buildLeafGarlandLayout,
 } from "./seasons/autumn";
+export {
+  buildGooCapColumns,
+  buildHalloweenLightsLayout,
+  buildHalloweenSceneLayout,
+  buildWebDripsLayout,
+} from "./seasons/halloween";
+export {
+  buildCandyCapSegments,
+  buildChristmasLightsLayout,
+  buildChristmasSceneLayout,
+  buildOrnamentsLayout,
+} from "./seasons/christmas";
+export {
+  buildRaindropsLayout,
+  buildRainyLightsLayout,
+  buildRainySceneLayout,
+  buildRippleCapColumns,
+} from "./seasons/rainy";

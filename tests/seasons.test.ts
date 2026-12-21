@@ -201,11 +201,10 @@ describe("lifecycle & cleanup", () => {
     expect(() => seasons.start({ season: "nonexistent-season" })).toThrow(/Unknown season/);
   });
 
-  it("mounts and cleanly unmounts built-in spring, summer, and autumn seasons", () => {
+  it("mounts and cleanly unmounts all built-in seasons plus shared extras", () => {
     const cases = [
       {
         season: "spring",
-        prefix: "sns-spr-",
         expectedSelectors: [
           ".sns-spr-petal-cap",
           ".sns-spr-lights",
@@ -220,7 +219,6 @@ describe("lifecycle & cleanup", () => {
       },
       {
         season: "summer",
-        prefix: "sns-sum-",
         expectedSelectors: [
           ".sns-sum-wave-cap",
           ".sns-sum-lights",
@@ -235,7 +233,6 @@ describe("lifecycle & cleanup", () => {
       },
       {
         season: "autumn",
-        prefix: "sns-aut-",
         expectedSelectors: [
           ".sns-aut-leaf-cap",
           ".sns-aut-lights",
@@ -248,6 +245,48 @@ describe("lifecycle & cleanup", () => {
           ".sns-aut-scene",
         ],
       },
+      {
+        season: "halloween",
+        expectedSelectors: [
+          ".sns-hal-goo-cap",
+          ".sns-hal-lights",
+          ".sns-hal-witch-hat",
+          ".sns-hal-sparkles",
+          ".sns-hal-cobwebs",
+          ".sns-hal-web-corners",
+          ".sns-hal-spooky-glass",
+          ".sns-hal-edge-nature",
+          ".sns-hal-scene",
+        ],
+      },
+      {
+        season: "christmas",
+        expectedSelectors: [
+          ".sns-xmas-candy-cap",
+          ".sns-xmas-lights",
+          ".sns-xmas-santa-hat",
+          ".sns-xmas-sparkles",
+          ".sns-xmas-ornaments",
+          ".sns-xmas-holly",
+          ".sns-xmas-festive",
+          ".sns-xmas-edge-nature",
+          ".sns-xmas-scene",
+        ],
+      },
+      {
+        season: "rainy",
+        expectedSelectors: [
+          ".sns-rain-ripple-cap",
+          ".sns-rain-lights",
+          ".sns-rain-umbrella",
+          ".sns-rain-sparkles",
+          ".sns-rain-drops",
+          ".sns-rain-mist",
+          ".sns-rain-wet",
+          ".sns-rain-edge-nature",
+          ".sns-rain-scene",
+        ],
+      },
     ];
 
     for (const c of cases) {
@@ -256,7 +295,7 @@ describe("lifecycle & cleanup", () => {
           <span class="brand">seasons</span>
         </nav>
         <section class="hero"></section>
-        <div class="card" data-seasons="icicles frost frozen"></div>
+        <div class="card" data-seasons="icicles frost frozen border-glow ribbon"></div>
         <footer></footer>
       `;
 
@@ -291,7 +330,7 @@ describe("lifecycle & cleanup", () => {
       expect(inst.season).toBe(c.season);
       expect(document.head.querySelectorAll("style[data-seasons-style]").length).toBe(1);
 
-      for (const sel of c.expectedSelectors) {
+      for (const sel of [...c.expectedSelectors, ".sns-border-glow", ".sns-ribbon"]) {
         const nodes = document.querySelectorAll(sel);
         expect(nodes.length, `${c.season} missing ${sel}`).toBeGreaterThanOrEqual(1);
         nodes.forEach((n) => expect(n.getAttribute("aria-hidden")).toBe("true"));
@@ -300,7 +339,7 @@ describe("lifecycle & cleanup", () => {
       inst.stop();
       expect(inst.active).toBe(false);
       expect(document.head.querySelectorAll("style[data-seasons-style]").length).toBe(0);
-      for (const sel of c.expectedSelectors) {
+      for (const sel of [...c.expectedSelectors, ".sns-border-glow", ".sns-ribbon"]) {
         expect(document.querySelectorAll(sel).length, `${c.season} leaked ${sel}`).toBe(0);
       }
       expect((nav as HTMLElement).style.position).toBe("");

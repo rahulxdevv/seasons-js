@@ -1,3 +1,4 @@
+import { mountSharedExtras } from "./extras";
 import {
   createCleanupBag,
   ensurePositioned,
@@ -124,6 +125,7 @@ export function start(rawOptions: SeasonsOptions = {}): SeasonsInstance {
     if (typeof pluginCleanup === "function") {
       bag.add(pluginCleanup);
     }
+    bag.add(mountSharedExtras(ctx, options));
   } catch (err) {
     bag.flush();
     active = false;

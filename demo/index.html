@@ -3,141 +3,258 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>seasons-js: Multi-Season Demo</title>
+    <title>seasons-js — 7 Pixel-Art Seasons Playground</title>
     <style>
       :root {
-        --bg-elev: rgba(20, 30, 50, 0.86);
-        --card-bg: rgba(24, 36, 60, 0.72);
-        --border: rgba(148, 163, 184, 0.22);
+        --bg-elev: rgba(15, 23, 42, 0.84);
+        --card-bg: rgba(20, 31, 52, 0.72);
+        --code-bg: rgba(7, 11, 20, 0.88);
+        --border: rgba(148, 163, 184, 0.2);
         --text: #f1f5f9;
         --muted: #94a3b8;
         --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.14);
         --pill-active-bg: #e2e8f0;
         --pill-active-text: #0f172a;
         --footer-bg: #0f1a2e;
         --page-bg:
-          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(125, 211, 252, 0.22), transparent 65%),
-          radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.14), transparent 42%),
-          radial-gradient(circle at 82% 14%, rgba(129, 140, 248, 0.14), transparent 38%),
+          radial-gradient(ellipse 80% 42% at 50% -10%, rgba(125, 211, 252, 0.24), transparent 65%),
+          radial-gradient(circle at 14% 24%, rgba(56, 189, 248, 0.14), transparent 40%),
+          radial-gradient(circle at 86% 18%, rgba(129, 140, 248, 0.14), transparent 38%),
           linear-gradient(180deg, #07101f 0%, #0b162a 55%, #11223d 100%);
       }
 
-      /* Winter Light */
       html[data-season="winter"][data-theme="light"] {
         --bg-elev: rgba(255, 255, 255, 0.92);
-        --card-bg: rgba(255, 255, 255, 0.82);
+        --card-bg: rgba(255, 255, 255, 0.84);
+        --code-bg: rgba(15, 23, 42, 0.94);
         --border: rgba(15, 23, 42, 0.12);
         --text: #0f172a;
         --muted: #475569;
         --accent: #0284c7;
+        --accent-soft: rgba(2, 132, 199, 0.1);
         --pill-active-bg: #0f172a;
         --pill-active-text: #f8fafc;
         --footer-bg: #cfe0f5;
         --page-bg:
-          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(14, 165, 233, 0.16), transparent 65%),
+          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(14, 165, 233, 0.18), transparent 65%),
           linear-gradient(180deg, #dbeafe 0%, #e0f2fe 55%, #f0f9ff 100%);
       }
 
-      /* Spring Dark */
+      /* Spring */
       html[data-season="spring"][data-theme="dark"] {
-        --bg-elev: rgba(34, 24, 42, 0.88);
-        --card-bg: rgba(40, 28, 48, 0.72);
-        --border: rgba(244, 114, 182, 0.24);
+        --bg-elev: rgba(34, 22, 42, 0.88);
+        --card-bg: rgba(40, 26, 48, 0.74);
+        --code-bg: rgba(18, 10, 24, 0.9);
+        --border: rgba(244, 114, 182, 0.26);
         --text: #fdf2f8;
-        --muted: #d8b4c9;
+        --muted: #e5b8d3;
         --accent: #f472b6;
+        --accent-soft: rgba(244, 114, 182, 0.16);
         --pill-active-bg: #fbcfe8;
         --pill-active-text: #3b0764;
         --footer-bg: #1e1526;
         --page-bg:
-          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(244, 114, 182, 0.22), transparent 65%),
-          radial-gradient(circle at 18% 20%, rgba(74, 222, 128, 0.14), transparent 42%),
+          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(244, 114, 182, 0.24), transparent 65%),
+          radial-gradient(circle at 18% 22%, rgba(74, 222, 128, 0.15), transparent 42%),
           radial-gradient(circle at 82% 16%, rgba(196, 181, 253, 0.16), transparent 40%),
           linear-gradient(180deg, #160e1f 0%, #1f142b 55%, #16241f 100%);
       }
-
-      /* Spring Light */
       html[data-season="spring"][data-theme="light"] {
-        --bg-elev: rgba(255, 255, 255, 0.92);
-        --card-bg: rgba(255, 250, 252, 0.86);
-        --border: rgba(219, 39, 119, 0.15);
+        --bg-elev: rgba(255, 255, 255, 0.94);
+        --card-bg: rgba(255, 250, 252, 0.88);
+        --code-bg: rgba(34, 16, 30, 0.94);
+        --border: rgba(219, 39, 119, 0.16);
         --text: #2e1025;
         --muted: #6b465c;
         --accent: #db2777;
+        --accent-soft: rgba(219, 39, 119, 0.1);
         --pill-active-bg: #9d174d;
         --pill-active-text: #fdf2f8;
         --footer-bg: #dcfce7;
         --page-bg:
-          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(244, 114, 182, 0.2), transparent 65%),
+          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(244, 114, 182, 0.22), transparent 65%),
           linear-gradient(180deg, #fce7f3 0%, #fdf2f8 50%, #ecfdf5 100%);
       }
 
-      /* Summer Dark */
+      /* Summer */
       html[data-season="summer"][data-theme="dark"] {
         --bg-elev: rgba(12, 34, 52, 0.88);
-        --card-bg: rgba(14, 42, 62, 0.72);
-        --border: rgba(45, 212, 191, 0.24);
+        --card-bg: rgba(14, 42, 62, 0.74);
+        --code-bg: rgba(6, 20, 32, 0.9);
+        --border: rgba(45, 212, 191, 0.26);
         --text: #f0fdfa;
         --muted: #99f6e4;
         --accent: #facc15;
+        --accent-soft: rgba(250, 204, 21, 0.16);
         --pill-active-bg: #fde047;
         --pill-active-text: #0f172a;
         --footer-bg: #112a3a;
         --page-bg:
-          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(251, 146, 60, 0.28), transparent 65%),
+          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(251, 146, 60, 0.3), transparent 65%),
           radial-gradient(circle at 20% 18%, rgba(45, 212, 191, 0.18), transparent 44%),
-          radial-gradient(circle at 82% 16%, rgba(250, 204, 21, 0.16), transparent 40%),
+          radial-gradient(circle at 82% 16%, rgba(250, 204, 21, 0.18), transparent 40%),
           linear-gradient(180deg, #071b2e 0%, #0b2c40 55%, #163a47 100%);
       }
-
-      /* Summer Light */
       html[data-season="summer"][data-theme="light"] {
-        --bg-elev: rgba(255, 255, 255, 0.92);
-        --card-bg: rgba(255, 252, 240, 0.86);
+        --bg-elev: rgba(255, 255, 255, 0.94);
+        --card-bg: rgba(255, 252, 240, 0.88);
+        --code-bg: rgba(8, 32, 48, 0.94);
         --border: rgba(14, 165, 233, 0.2);
         --text: #0c2d42;
         --muted: #3b5f73;
         --accent: #0284c7;
+        --accent-soft: rgba(2, 132, 199, 0.1);
         --pill-active-bg: #0284c7;
         --pill-active-text: #ffffff;
         --footer-bg: #fef3c7;
         --page-bg:
-          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(250, 204, 21, 0.3), transparent 65%),
+          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(250, 204, 21, 0.32), transparent 65%),
           linear-gradient(180deg, #bae6fd 0%, #e0f2fe 55%, #fef9c3 100%);
       }
 
-      /* Autumn Dark */
+      /* Autumn */
       html[data-season="autumn"][data-theme="dark"] {
-        --bg-elev: rgba(42, 24, 16, 0.88);
-        --card-bg: rgba(48, 28, 18, 0.74);
-        --border: rgba(249, 115, 22, 0.24);
+        --bg-elev: rgba(42, 22, 14, 0.88);
+        --card-bg: rgba(48, 28, 18, 0.76);
+        --code-bg: rgba(22, 10, 6, 0.92);
+        --border: rgba(249, 115, 22, 0.26);
         --text: #fff7ed;
         --muted: #fdba74;
         --accent: #f59e0b;
+        --accent-soft: rgba(245, 158, 11, 0.16);
         --pill-active-bg: #fb923c;
         --pill-active-text: #271207;
         --footer-bg: #26140c;
         --page-bg:
-          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(234, 88, 12, 0.25), transparent 65%),
+          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(234, 88, 12, 0.26), transparent 65%),
           radial-gradient(circle at 18% 20%, rgba(220, 38, 38, 0.16), transparent 44%),
           radial-gradient(circle at 82% 16%, rgba(245, 158, 11, 0.18), transparent 40%),
           linear-gradient(180deg, #1a0d08 0%, #24130b 55%, #2f180e 100%);
       }
-
-      /* Autumn Light */
       html[data-season="autumn"][data-theme="light"] {
         --bg-elev: rgba(255, 250, 245, 0.94);
         --card-bg: rgba(255, 247, 237, 0.88);
+        --code-bg: rgba(40, 16, 8, 0.94);
         --border: rgba(194, 65, 12, 0.18);
         --text: #431407;
         --muted: #7c2d12;
         --accent: #c2410c;
+        --accent-soft: rgba(194, 65, 12, 0.1);
         --pill-active-bg: #9a3412;
         --pill-active-text: #fff7ed;
         --footer-bg: #fed7aa;
         --page-bg:
           radial-gradient(ellipse 80% 45% at 50% -10%, rgba(249, 115, 22, 0.22), transparent 65%),
           linear-gradient(180deg, #ffedd5 0%, #fff7ed 55%, #fef3c7 100%);
+      }
+
+      /* Halloween */
+      html[data-season="halloween"][data-theme="dark"] {
+        --bg-elev: rgba(30, 14, 48, 0.9);
+        --card-bg: rgba(36, 18, 56, 0.78);
+        --code-bg: rgba(14, 6, 26, 0.92);
+        --border: rgba(168, 85, 247, 0.3);
+        --text: #faf5ff;
+        --muted: #d8b4fe;
+        --accent: #f97316;
+        --accent-soft: rgba(249, 115, 22, 0.18);
+        --pill-active-bg: #f97316;
+        --pill-active-text: #1a0b2e;
+        --footer-bg: #170a28;
+        --page-bg:
+          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(168, 85, 247, 0.3), transparent 65%),
+          radial-gradient(circle at 18% 22%, rgba(249, 115, 22, 0.18), transparent 40%),
+          radial-gradient(circle at 82% 16%, rgba(132, 204, 22, 0.14), transparent 38%),
+          linear-gradient(180deg, #0d0618 0%, #190b2e 55%, #23103b 100%);
+      }
+      html[data-season="halloween"][data-theme="light"] {
+        --bg-elev: rgba(255, 250, 245, 0.94);
+        --card-bg: rgba(250, 245, 255, 0.9);
+        --code-bg: rgba(24, 10, 42, 0.94);
+        --border: rgba(126, 34, 206, 0.2);
+        --text: #2e1065;
+        --muted: #6b21a8;
+        --accent: #ea580c;
+        --accent-soft: rgba(234, 88, 12, 0.12);
+        --pill-active-bg: #581c87;
+        --pill-active-text: #faf5ff;
+        --footer-bg: #e9d5ff;
+        --page-bg:
+          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(249, 115, 22, 0.2), transparent 65%),
+          linear-gradient(180deg, #f3e8ff 0%, #ffedd5 60%, #e9d5ff 100%);
+      }
+
+      /* Christmas */
+      html[data-season="christmas"][data-theme="dark"] {
+        --bg-elev: rgba(16, 40, 28, 0.9);
+        --card-bg: rgba(20, 48, 34, 0.78);
+        --code-bg: rgba(8, 22, 16, 0.92);
+        --border: rgba(250, 204, 21, 0.26);
+        --text: #fefce8;
+        --muted: #bbf7d0;
+        --accent: #ef4444;
+        --accent-soft: rgba(239, 68, 68, 0.16);
+        --pill-active-bg: #dc2626;
+        --pill-active-text: #fef9c3;
+        --footer-bg: #0f291c;
+        --page-bg:
+          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(239, 68, 68, 0.24), transparent 65%),
+          radial-gradient(circle at 18% 20%, rgba(34, 197, 94, 0.2), transparent 44%),
+          radial-gradient(circle at 82% 16%, rgba(250, 204, 21, 0.18), transparent 40%),
+          linear-gradient(180deg, #091d14 0%, #0f2b1d 55%, #193826 100%);
+      }
+      html[data-season="christmas"][data-theme="light"] {
+        --bg-elev: rgba(255, 255, 255, 0.94);
+        --card-bg: rgba(255, 252, 248, 0.9);
+        --code-bg: rgba(14, 34, 24, 0.94);
+        --border: rgba(22, 163, 74, 0.2);
+        --text: #14532d;
+        --muted: #3f6212;
+        --accent: #dc2626;
+        --accent-soft: rgba(220, 38, 38, 0.1);
+        --pill-active-bg: #b91c1c;
+        --pill-active-text: #fefce8;
+        --footer-bg: #dcfce7;
+        --page-bg:
+          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(239, 68, 68, 0.16), transparent 65%),
+          linear-gradient(180deg, #fef2f2 0%, #ffffff 55%, #dcfce7 100%);
+      }
+
+      /* Rainy */
+      html[data-season="rainy"][data-theme="dark"] {
+        --bg-elev: rgba(20, 32, 46, 0.9);
+        --card-bg: rgba(26, 40, 56, 0.78);
+        --code-bg: rgba(10, 16, 26, 0.92);
+        --border: rgba(94, 234, 212, 0.24);
+        --text: #f0f9ff;
+        --muted: #bae6fd;
+        --accent: #5eead4;
+        --accent-soft: rgba(94, 234, 212, 0.16);
+        --pill-active-bg: #38bdf8;
+        --pill-active-text: #0f172a;
+        --footer-bg: #122030;
+        --page-bg:
+          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.22), transparent 65%),
+          radial-gradient(circle at 18% 22%, rgba(94, 234, 212, 0.14), transparent 44%),
+          radial-gradient(circle at 82% 16%, rgba(251, 191, 36, 0.12), transparent 36%),
+          linear-gradient(180deg, #0b1420 0%, #142233 55%, #1d2f42 100%);
+      }
+      html[data-season="rainy"][data-theme="light"] {
+        --bg-elev: rgba(255, 255, 255, 0.94);
+        --card-bg: rgba(241, 245, 249, 0.9);
+        --code-bg: rgba(15, 23, 42, 0.94);
+        --border: rgba(14, 165, 233, 0.18);
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0369a1;
+        --accent-soft: rgba(3, 105, 161, 0.1);
+        --pill-active-bg: #0f172a;
+        --pill-active-text: #e0f2fe;
+        --footer-bg: #cbd5e1;
+        --page-bg:
+          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(14, 165, 233, 0.18), transparent 65%),
+          linear-gradient(180deg, #cbd5e1 0%, #e2e8f0 55%, #f1f5f9 100%);
       }
 
       * {
@@ -156,7 +273,7 @@
       }
 
       .page-header {
-        padding: 36px 20px 16px;
+        padding: 36px 18px 10px;
         display: flex;
         justify-content: center;
       }
@@ -169,12 +286,12 @@
         border-radius: 9999px;
         background: var(--bg-elev);
         border: 1px solid var(--border);
-        box-shadow: 0 12px 32px rgba(2, 6, 23, 0.35);
+        box-shadow: 0 14px 36px rgba(2, 6, 23, 0.36);
         max-width: 100%;
       }
 
       .nav-brand {
-        font-weight: 700;
+        font-weight: 800;
         font-size: 14px;
         padding: 0 14px 0 12px;
         letter-spacing: -0.02em;
@@ -187,11 +304,12 @@
         background: transparent;
         color: var(--muted);
         font: inherit;
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 600;
-        padding: 9px 16px;
+        padding: 8px 14px;
         border-radius: 9999px;
         cursor: pointer;
+        text-decoration: none;
         transition: color 0.15s ease, background-color 0.15s ease;
         white-space: nowrap;
       }
@@ -207,38 +325,50 @@
 
       main {
         flex: 1;
-        width: min(980px, 100% - 32px);
-        margin: 42px auto 64px;
+        width: min(1040px, 100% - 32px);
+        margin: 34px auto 64px;
       }
 
       .hero {
         position: relative;
         text-align: center;
-        padding: 40px 28px 46px;
+        padding: 34px 20px 30px;
         border-radius: 24px;
       }
 
-      .hero > h1,
-      .hero > p,
-      .hero > .season-picker,
-      .hero > .controls,
-      .hero > .btn-showcase {
+      .hero > * {
         position: relative;
         z-index: 12;
       }
 
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        margin-bottom: 16px;
+        border-radius: 9999px;
+        background: var(--accent-soft);
+        border: 1px solid var(--border);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
       .hero h1 {
-        margin: 0 0 14px;
+        margin: 0 0 12px;
         font-size: clamp(2.1rem, 5vw, 3.5rem);
-        letter-spacing: -0.03em;
+        letter-spacing: -0.035em;
         line-height: 1.08;
       }
 
-      .hero p {
+      .hero p.lead {
         margin: 0 auto 24px;
-        max-width: 620px;
+        max-width: 640px;
         color: var(--muted);
-        font-size: 1.04rem;
+        font-size: 1.05rem;
         line-height: 1.6;
       }
 
@@ -246,13 +376,13 @@
         display: inline-flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 10px;
+        gap: 6px;
         padding: 6px;
-        margin: 0 auto 22px;
+        margin: 0 auto 20px;
         border-radius: 16px;
         background: var(--bg-elev);
         border: 1px solid var(--border);
-        box-shadow: 0 10px 28px rgba(2, 6, 23, 0.25);
+        box-shadow: 0 10px 28px rgba(2, 6, 23, 0.28);
       }
 
       .season-tab {
@@ -261,12 +391,12 @@
         background: transparent;
         color: var(--muted);
         font: inherit;
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 700;
-        padding: 10px 18px;
-        border-radius: 12px;
+        padding: 9px 14px;
+        border-radius: 11px;
         cursor: pointer;
-        transition: all 0.16s ease;
+        transition: all 0.15s ease;
         white-space: nowrap;
       }
 
@@ -283,8 +413,8 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 16px;
-        padding-top: 8px;
+        gap: 12px;
+        padding-top: 6px;
       }
 
       .ctrl-btn {
@@ -293,12 +423,12 @@
         background: var(--card-bg);
         color: var(--text);
         font: inherit;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
-        padding: 15px 22px 12px;
-        border-radius: 14px;
+        padding: 12px 16px 10px;
+        border-radius: 12px;
         cursor: pointer;
-        box-shadow: 0 6px 16px rgba(2, 6, 23, 0.22);
+        box-shadow: 0 6px 16px rgba(2, 6, 23, 0.2);
         transition: transform 0.12s ease, border-color 0.15s ease;
       }
 
@@ -310,22 +440,99 @@
         transform: scale(0.97);
       }
 
+      .section-head {
+        margin: 46px 0 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: 1.25rem;
+        letter-spacing: -0.02em;
+      }
+
+      .section-head span {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .code-panel {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 14px 30px rgba(2, 6, 23, 0.3);
+      }
+
+      .code-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        font-size: 12px;
+        color: #94a3b8;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      .copy-btn {
+        appearance: none;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        background: rgba(255, 255, 255, 0.08);
+        color: #e2e8f0;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .copy-btn:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .code-panel pre {
+        margin: 0;
+        padding: 18px 20px;
+        overflow-x: auto;
+        color: #e2e8f0;
+        font-size: 13px;
+        line-height: 1.6;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
       .cards {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
         gap: 24px;
-        margin-top: 32px;
       }
 
       .card {
         background: var(--card-bg);
         border: 1px solid var(--border);
         border-radius: 18px;
-        padding: 22px;
+        padding: 24px 22px;
         box-shadow: 0 10px 24px rgba(2, 6, 23, 0.18);
       }
 
-      .card h2 {
+      .card .tag {
+        display: inline-block;
+        margin-bottom: 10px;
+        padding: 3px 8px;
+        border-radius: 6px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 700;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      .card h3 {
         margin: 0 0 8px;
         font-size: 1.05rem;
       }
@@ -333,35 +540,16 @@
       .card p {
         margin: 0;
         color: var(--muted);
-        font-size: 0.92rem;
-        line-height: 1.5;
-      }
-
-      .site-footer {
-        background: var(--footer-bg);
-        border-top: 1px solid var(--border);
-        padding: 36px 24px 118px;
-        text-align: center;
-        color: var(--muted);
         font-size: 0.9rem;
-        transition: background 0.3s ease;
-      }
-
-      .showcase-title {
-        margin: 40px 0 16px;
-        text-align: center;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        color: var(--muted);
+        line-height: 1.55;
       }
 
       .btn-showcase {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 20px;
-        padding: 10px 0 22px;
+        gap: 18px;
+        padding: 14px 0 8px;
       }
 
       .season-btn {
@@ -370,12 +558,12 @@
         background: var(--card-bg);
         color: var(--text);
         font: inherit;
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 600;
-        padding: 15px 26px 13px;
+        padding: 14px 22px 12px;
         border-radius: 14px;
         cursor: pointer;
-        box-shadow: 0 8px 20px rgba(2, 6, 23, 0.24);
+        box-shadow: 0 8px 20px rgba(2, 6, 23, 0.22);
         transition: transform 0.12s ease, border-color 0.15s ease;
       }
 
@@ -384,17 +572,23 @@
         border-color: var(--accent);
       }
 
-      .season-btn:active {
-        transform: scale(0.97);
+      .site-footer {
+        background: var(--footer-bg);
+        border-top: 1px solid var(--border);
+        padding: 36px 24px 124px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+        transition: background 0.3s ease;
       }
 
-      @media (max-width: 560px) {
+      @media (max-width: 600px) {
         .nav-brand {
           display: none;
         }
         .nav-btn {
-          padding: 8px 12px;
-          font-size: 13px;
+          padding: 7px 10px;
+          font-size: 12.5px;
         }
       }
     </style>
@@ -403,19 +597,21 @@
     <header class="page-header">
       <nav class="navbar" aria-label="Primary navigation">
         <span id="nav-brand" class="nav-brand">❄ seasons</span>
-        <button class="nav-btn active" type="button">Home</button>
-        <button class="nav-btn" type="button">Features</button>
-        <button class="nav-btn" type="button">Docs</button>
-        <button class="nav-btn" type="button">GitHub</button>
+        <a class="nav-btn active" href="#playground">Playground</a>
+        <a class="nav-btn" href="#quickstart">Quick Start</a>
+        <a class="nav-btn" href="#effects">Effects</a>
+        <a class="nav-btn" href="#footer">Scene</a>
       </nav>
     </header>
 
     <main>
-      <section class="hero">
-        <h1 id="hero-title">Seasonal decorations for any website</h1>
-        <p id="hero-desc">
-          Zero-dependency pixel-art SVG, CSS &amp; canvas themes with ResizeObserver support,
-          deterministic seeded scenes, reduced-motion awareness, and four built-in seasons.
+      <section id="playground" class="hero">
+        <div class="eyebrow">Zero-dependency • 7 Built-in Seasons • Pixel Art</div>
+        <h1>Seasonal decorations for any website</h1>
+        <p class="lead">
+          Drop in crisp pixel-art SVG, CSS, and canvas themes with one line of JavaScript.
+          Every decoration is <code>pointer-events: none</code>, <code>aria-hidden</code>,
+          deterministic, and respects <code>prefers-reduced-motion</code>.
         </p>
 
         <div class="season-picker" role="tablist" aria-label="Select season">
@@ -423,52 +619,96 @@
           <button class="season-tab" data-pick="spring" role="tab" aria-selected="false" type="button">🌸 Spring</button>
           <button class="season-tab" data-pick="summer" role="tab" aria-selected="false" type="button">☀️ Summer</button>
           <button class="season-tab" data-pick="autumn" role="tab" aria-selected="false" type="button">🍂 Autumn</button>
+          <button class="season-tab" data-pick="halloween" role="tab" aria-selected="false" type="button">🎃 Halloween</button>
+          <button class="season-tab" data-pick="christmas" role="tab" aria-selected="false" type="button">🎄 Christmas</button>
+          <button class="season-tab" data-pick="rainy" role="tab" aria-selected="false" type="button">🌧 Rainy</button>
         </div>
 
         <div class="controls">
           <button id="toggle-active" class="ctrl-btn" type="button">Stop Seasons</button>
           <button id="toggle-particles" class="ctrl-btn" type="button">Disable Snowfall</button>
-          <button id="toggle-theme" class="ctrl-btn" type="button">Switch to Light Theme</button>
-          <button id="shuffle-seed" class="ctrl-btn" type="button">Shuffle Seed (42)</button>
+          <button id="toggle-trail" class="ctrl-btn" type="button">Enable Cursor Trail</button>
+          <button id="toggle-theme" class="ctrl-btn" type="button">Light Mode</button>
+          <button id="shuffle-seed" class="ctrl-btn" type="button">Seed: 42</button>
         </div>
 
-        <p class="showcase-title">Effect Combinations</p>
-        <div class="btn-showcase">
+        <div class="btn-showcase" style="margin-top: 28px;">
           <button id="btn-1" class="season-btn" type="button" data-seasons="snow-cap">❄ Snow-Capped</button>
           <button id="btn-2" class="season-btn" type="button" data-seasons="snow-cap frozen">🧊 Frozen Glass</button>
-          <button id="btn-3" class="season-btn" type="button" data-seasons="snow-cap icicles">Icicles Button</button>
-          <button id="btn-4" class="season-btn" type="button" data-seasons="frost frozen">✨ Crystal Ice</button>
-          <button id="btn-5" class="season-btn" type="button" data-seasons="snow-cap lights">🎄 Festive Lights</button>
+          <button id="btn-3" class="season-btn" type="button" data-seasons="snow-cap icicles">Icicles</button>
+          <button id="btn-4" class="season-btn" type="button" data-seasons="frost border-glow">✨ Border Glow</button>
+          <button id="btn-5" class="season-btn" type="button" data-seasons="snow-cap lights">🎄 String Lights</button>
         </div>
       </section>
 
-      <section class="cards">
-        <article class="card" data-seasons="snow-cap frost">
-          <h2 id="card-1-title">Snow Caps &amp; Frost</h2>
-          <p id="card-1-desc">
-            Procedural white snow layer that hugs each element's exact border-radius,
-            drapes over corners, and pairs with crystalline corner frost.
-          </p>
-        </article>
-        <article class="card" data-seasons="lights frost">
-          <h2 id="card-2-title">String Lights</h2>
-          <p id="card-2-desc">
-            Width-calculated bulbs on gentle stepped wires with staggered twinkle
-            animations and soft glow halos. Disabled under prefers-reduced-motion.
-          </p>
-        </article>
-        <article class="card" data-seasons="snow-cap icicles frost">
-          <h2 id="card-3-title">Icicles &amp; Footer Scene</h2>
-          <p id="card-3-desc">
-            Translucent dangling icicles plus a pixel-stepped snow ground with seeded
-            pine trees, stars, a snowman, wrapped gifts, and snowy bushes.
-          </p>
-        </article>
+      <section id="quickstart">
+        <div class="section-head">
+          <h2>Live Quick Start</h2>
+          <span>Updates automatically with the controls above</span>
+        </div>
+        <div class="code-panel">
+          <div class="code-head">
+            <span>app.ts — copy &amp; paste</span>
+            <button id="copy-code" class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre id="live-code"></pre>
+        </div>
+      </section>
+
+      <section id="effects">
+        <div class="section-head">
+          <h2>Effect Gallery</h2>
+          <span>Combine effects with <code>targets</code> or HTML <code>data-seasons="..."</code></span>
+        </div>
+        <div class="cards">
+          <article class="card" data-seasons="snow-cap frost">
+            <span class="tag">snow-cap • frost</span>
+            <h3 id="card-1-title">Top Caps &amp; Corners</h3>
+            <p id="card-1-desc">
+              Procedural top-border cap hugging each element's exact border-radius, paired with subtle themed corner accents.
+            </p>
+          </article>
+          <article class="card" data-seasons="lights frost">
+            <span class="tag">lights</span>
+            <h3 id="card-2-title">String Lights</h3>
+            <p id="card-2-desc">
+              Width-calculated bulbs on gentle stepped wires with staggered twinkle animations and soft glow halos.
+            </p>
+          </article>
+          <article class="card" data-seasons="snow-cap icicles">
+            <span class="tag">icicles / dangling</span>
+            <h3 id="card-3-title">Dangling Accents</h3>
+            <p id="card-3-desc">
+              Icicles in winter, blossom vines in spring, bunting in summer, leaf garlands in autumn, spiders in halloween, ornaments in christmas, raindrops in rainy.
+            </p>
+          </article>
+          <article class="card" data-seasons="ribbon border-glow">
+            <span class="tag">ribbon • border-glow</span>
+            <h3>Shared Extras (All Seasons)</h3>
+            <p>
+              New universal diagonal corner ribbon badges, animated seasonal border glow frames, and optional interactive cursor trails.
+            </p>
+          </article>
+          <article class="card" data-seasons="frozen sparkles">
+            <span class="tag">frozen • sparkles</span>
+            <h3>Themed Glass &amp; Sparkles</h3>
+            <p>
+              Translucent tinted glass overlay with diagonal sheen sweep plus edge-biased twinkling 4-point sparkles.
+            </p>
+          </article>
+          <article class="card" data-seasons="snow-cap">
+            <span class="tag">edge-nature • scene</span>
+            <h3>Corners &amp; Footer Scene</h3>
+            <p>
+              Swaying seasonal corner foliage paired with a deterministic full-width pixel-art footer scene anchored to the bottom of the page.
+            </p>
+          </article>
+        </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>Built with <strong>seasons-js</strong>. Clicks pass straight through every decoration.</p>
+    <footer id="footer" class="site-footer">
+      <p>Built with <strong>seasons-js</strong> • 7 seasons, zero dependencies, full cleanup on <code>stop()</code>.</p>
     </footer>
 
     <script src="./seasons.global.js"></script>
@@ -477,101 +717,71 @@
         winter: {
           brand: "❄ seasons",
           particlesLabel: "Snowfall",
-          buttons: [
-            "❄ Snow-Capped",
-            "🧊 Frozen Glass",
-            "Icicles Button",
-            "✨ Crystal Ice",
-            "🎄 Festive Lights",
-          ],
+          buttons: ["❄ Snow-Capped", "🧊 Frozen Glass", "Icicles", "✨ Border Glow", "🎄 String Lights"],
           cards: [
-            [
-              "Snow Caps & Frost",
-              "Procedural white snow layer that hugs each element's exact border-radius, drapes over corners, and pairs with crystalline corner frost.",
-            ],
-            [
-              "String Lights",
-              "Width-calculated bulbs on gentle stepped wires with staggered twinkle animations and soft glow halos. Disabled under prefers-reduced-motion.",
-            ],
-            [
-              "Icicles & Footer Scene",
-              "Translucent dangling icicles plus a pixel-stepped snow ground with seeded pine trees, stars, a snowman, wrapped gifts, and snowy bushes.",
-            ],
+            ["Snow Caps & Frost", "Procedural white snow hugs each element's exact border-radius, paired with crystalline corner snowflakes."],
+            ["String Lights", "Width-calculated bulbs on stepped wires with retro twinkle animations and soft glow halos."],
+            ["Icicles & Footer Scene", "Translucent dangling icicles plus a seeded snow ground with pine trees, snowman, and wrapped gifts."],
           ],
         },
         spring: {
           brand: "🌸 seasons",
           particlesLabel: "Petals",
-          buttons: [
-            "🌸 Petal-Capped",
-            "💧 Dewy Glass",
-            "🌿 Blossom Vines",
-            "✨ Pollen Glow",
-            "💐 Fairy Lights",
-          ],
+          buttons: ["🌸 Petal-Capped", "💧 Dewy Glass", "🌿 Blossom Vines", "✨ Border Glow", "💐 Fairy Lights"],
           cards: [
-            [
-              "Petal Caps & Blossoms",
-              "Soft layered pink and white cherry blossom garlands hugging top borders and rounded corners, paired with corner sakura accents.",
-            ],
-            [
-              "Pastel Fairy Lights",
-              "Vine-green stepped wires draped with pastel pink, mint, yellow, and lavender bulbs with gentle twinkling glow.",
-            ],
-            [
-              "Vines & Meadow Scene",
-              "Dangling leafy blossom vines plus a pixel-art meadow with rolling hills, sakura trees, tulips, picket fences, and butterflies.",
-            ],
+            ["Petal Caps & Blossoms", "Layered pink and white sakura garlands hug top borders and rounded corners with corner blossoms."],
+            ["Pastel Fairy Lights", "Vine-green stepped wires draped with pastel pink, mint, yellow, and lavender twinkling bulbs."],
+            ["Vines & Meadow Scene", "Dangling leafy blossom vines plus a pixel-art meadow with sakura trees, tulips, fences, and butterflies."],
           ],
         },
         summer: {
           brand: "☀️ seasons",
           particlesLabel: "Sun Motes",
-          buttons: [
-            "🌊 Wave-Capped",
-            "🥤 Sunny Glass",
-            "🎏 Beach Bunting",
-            "✨ Sun Glint",
-            "🌴 Tiki Lights",
-          ],
+          buttons: ["🌊 Wave-Capped", "🥤 Sunny Glass", "🎏 Beach Bunting", "✨ Border Glow", "🌴 Tiki Lights"],
           cards: [
-            [
-              "Wave Caps & Sun Glow",
-              "Turquoise pixel-art ocean wave and seafoam crests hugging top borders, paired with warm golden corner sunbursts and starfish.",
-            ],
-            [
-              "Festoon Tiki Lights",
-              "Warm twine wire strung with coral, yellow, turquoise, and orange bulbs twinkling softly along your headers and cards.",
-            ],
-            [
-              "Bunting & Beach Scene",
-              "Festive triangular beach pennants plus a seeded shoreline with golden dunes, surf, palm trees, striped umbrella, and surfboard.",
-            ],
+            ["Wave Caps & Sun Glow", "Turquoise ocean wave and seafoam crests hug top borders, paired with sunlit starburst corners."],
+            ["Festoon Tiki Lights", "Warm twine wire strung with coral, yellow, turquoise, and orange bulbs twinkling along headers."],
+            ["Bunting & Beach Scene", "Festive triangular pennants plus a shoreline with sand dunes, surf, palm trees, and beach umbrella."],
           ],
         },
         autumn: {
           brand: "🍂 seasons",
           particlesLabel: "Falling Leaves",
-          buttons: [
-            "🍂 Leaf-Capped",
-            "🍯 Amber Glass",
-            "🍁 Leaf Garland",
-            "✨ Warm Embers",
-            "🏮 Harvest Lights",
-          ],
+          buttons: ["🍂 Leaf-Capped", "🍯 Amber Glass", "🍁 Leaf Garland", "✨ Border Glow", "🏮 Harvest Lights"],
           cards: [
-            [
-              "Leaf Caps & Warmth",
-              "Colorful layered pile of crimson, orange, and amber pixel leaves hugging top borders with maple corner accents.",
-            ],
-            [
-              "Edison Harvest Lights",
-              "Dark-bark wire strung with cozy amber, burnt-orange, cream, and crimson bulbs casting a warm autumn glow.",
-            ],
-            [
-              "Garland & Forest Scene",
-              "Dangling autumn leaf & berry garlands plus a seeded forest floor with maple trees, pumpkins, hay bales, lantern, and mushrooms.",
-            ],
+            ["Leaf Caps & Warmth", "Colorful pile of crimson, orange, and amber pixel leaves hugging top borders with maple corners."],
+            ["Edison Harvest Lights", "Dark-bark wire strung with cozy amber, burnt-orange, cream, and crimson glowing bulbs."],
+            ["Garland & Forest Scene", "Dangling leaf & berry garlands plus a forest floor with maple trees, pumpkins, hay bales, and lantern."],
+          ],
+        },
+        halloween: {
+          brand: "🎃 seasons",
+          particlesLabel: "Bats & Embers",
+          buttons: ["🧪 Goo-Capped", "👻 Spooky Glass", "🕷 Cobwebs", "✨ Border Glow", "🕯 Iron Lights"],
+          cards: [
+            ["Goo Caps & Web Corners", "Dripping purple and slime-green goo hugs top borders with crisp delicate spiderweb corners."],
+            ["Haunted Iron Lights", "Stepped iron wire with eerie orange, purple, slime-green, and yellow flickering bulbs."],
+            ["Spiders & Haunted Scene", "Bobbing pixel spiders on silk threads plus dead trees, iron fences, jack-o'-lanterns, and ghosts."],
+          ],
+        },
+        christmas: {
+          brand: "🎄 seasons",
+          particlesLabel: "Magic Snow",
+          buttons: ["🍬 Candy-Capped", "✨ Festive Glass", "🔴 Ornaments", "✨ Border Glow", "🎄 Garland Lights"],
+          cards: [
+            ["Candy Caps & Holly", "Peppermint striped trim topped with soft snow dusting, paired with holly & red berry corners."],
+            ["Pine Garland Lights", "Evergreen garland wire strung with classic crimson, gold, emerald, and warm-white bulbs."],
+            ["Ornaments & Tree Scene", "Swaying glossy baubles and stockings plus decorated trees, gifts, candy canes, and reindeer."],
+          ],
+        },
+        rainy: {
+          brand: "🌧 seasons",
+          particlesLabel: "Rainfall",
+          buttons: ["💧 Ripple-Capped", "🪟 Wet Glass", "🌧 Raindrops", "✨ Border Glow", "💡 Café Lights"],
+          cards: [
+            ["Ripple Caps & Mist", "Rain-slicked water bead rim hugging top borders, paired with misty slate-blue corner droplets."],
+            ["Café Lantern Lights", "Dark slate wire strung with cozy warm amber, sky-blue, and teal rain-softened bulbs."],
+            ["Raindrops & Garden Scene", "Dangling teardrops plus wet cobblestones, shimmering puddles, umbrellas, streetlamp, and frogs."],
           ],
         },
       };
@@ -579,13 +789,38 @@
       let currentSeason = "winter";
       let active = true;
       let particles = true;
+      let cursorTrail = false;
       let seed = 42;
       let instance = null;
 
       const activeBtn = document.getElementById("toggle-active");
       const particlesBtn = document.getElementById("toggle-particles");
+      const trailBtn = document.getElementById("toggle-trail");
       const themeBtn = document.getElementById("toggle-theme");
       const seedBtn = document.getElementById("shuffle-seed");
+      const liveCode = document.getElementById("live-code");
+      const copyBtn = document.getElementById("copy-code");
+
+      function updateCode() {
+        liveCode.textContent = `import { seasons } from "seasons-js";
+
+const instance = seasons.start({
+  season: "${currentSeason}",
+  targets: {
+    snowCap: [".navbar", ".cta"],
+    lights: ".navbar",
+    santaHat: ".nav-brand",
+    ribbon: ".featured-card",
+    borderGlow: ".featured-card",
+    edgeNature: "body",
+    sparkles: ".hero",
+    scene: "footer",
+  },
+  particles: ${particles},
+  cursorTrail: ${cursorTrail},
+  seed: ${seed},
+});`;
+      }
 
       function updateMeta() {
         const meta = SEASON_META[currentSeason];
@@ -594,6 +829,8 @@
         particlesBtn.textContent = particles
           ? `Disable ${meta.particlesLabel}`
           : `Enable ${meta.particlesLabel}`;
+        trailBtn.textContent = cursorTrail ? "Disable Cursor Trail" : "Enable Cursor Trail";
+        seedBtn.textContent = `Seed: ${seed}`;
 
         meta.buttons.forEach((label, i) => {
           const el = document.getElementById(`btn-${i + 1}`);
@@ -605,6 +842,7 @@
           if (t) t.textContent = title;
           if (d) d.textContent = desc;
         });
+        updateCode();
       }
 
       function mount() {
@@ -621,6 +859,7 @@
           },
           snowfall: particles,
           particles,
+          cursorTrail,
           seed,
           zIndex: 10,
         });
@@ -656,25 +895,33 @@
         if (active) mount();
       });
 
+      trailBtn.addEventListener("click", () => {
+        cursorTrail = !cursorTrail;
+        updateMeta();
+        if (active) mount();
+      });
+
       themeBtn.addEventListener("click", () => {
         const html = document.documentElement;
         const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
         html.setAttribute("data-theme", next);
-        themeBtn.textContent = next === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme";
+        themeBtn.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
       });
 
       seedBtn.addEventListener("click", () => {
         seed = Math.floor(Math.random() * 10000);
-        seedBtn.textContent = `Shuffle Seed (${seed})`;
+        updateMeta();
         if (active) mount();
       });
 
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          if (active) mount();
-        });
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(liveCode.textContent);
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
+        } catch {
+          copyBtn.textContent = "Select & Copy";
+        }
       });
 
       updateMeta();
