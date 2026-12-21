@@ -1,6 +1,22 @@
-import { registerSeason, seasons, winterSeason } from "./index";
+import {
+  autumnSeason,
+  registerSeason,
+  seasons,
+  springSeason,
+  summerSeason,
+  winterSeason,
+} from "./index";
 
 registerSeason(winterSeason);
+registerSeason(springSeason);
+registerSeason(summerSeason);
+registerSeason(autumnSeason);
 
-export { registerSeason, seasons, winterSeason };
-
+export {
+  autumnSeason,
+  registerSeason,
+  seasons,
+  springSeason,
+  summerSeason,
+  winterSeason,
+};

@@ -19,10 +19,28 @@ export type {
   SeasonsOptions,
   TargetInput,
 } from "./core/types";
-export { winterSeason } from "./seasons";
+export { autumnSeason, springSeason, summerSeason, winterSeason } from "./seasons";
 export {
   buildIciclesLayout,
   buildSceneLayout,
   buildSnowCapPath,
   buildStringLightsLayout,
 } from "./seasons/winter";
+export {
+  buildPetalCapColumns,
+  buildSpringLightsLayout,
+  buildSpringSceneLayout,
+  buildVinesLayout,
+} from "./seasons/spring";
+export {
+  buildBuntingLayout,
+  buildSummerLightsLayout,
+  buildSummerSceneLayout,
+  buildWaveCapColumns,
+} from "./seasons/summer";
+export {
+  buildAutumnLightsLayout,
+  buildAutumnSceneLayout,
+  buildLeafCapColumns,
+  buildLeafGarlandLayout,
+} from "./seasons/autumn";

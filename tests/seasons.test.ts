@@ -200,4 +200,110 @@ describe("lifecycle & cleanup", () => {
   it("throws a helpful error for unknown seasons", () => {
     expect(() => seasons.start({ season: "nonexistent-season" })).toThrow(/Unknown season/);
   });
+
+  it("mounts and cleanly unmounts built-in spring, summer, and autumn seasons", () => {
+    const cases = [
+      {
+        season: "spring",
+        prefix: "sns-spr-",
+        expectedSelectors: [
+          ".sns-spr-petal-cap",
+          ".sns-spr-lights",
+          ".sns-spr-flower-crown",
+          ".sns-spr-sparkles",
+          ".sns-spr-vines",
+          ".sns-spr-blossoms",
+          ".sns-spr-dewy",
+          ".sns-spr-edge-nature",
+          ".sns-spr-scene",
+        ],
+      },
+      {
+        season: "summer",
+        prefix: "sns-sum-",
+        expectedSelectors: [
+          ".sns-sum-wave-cap",
+          ".sns-sum-lights",
+          ".sns-sum-sun-hat",
+          ".sns-sum-sparkles",
+          ".sns-sum-bunting",
+          ".sns-sum-sun-glow",
+          ".sns-sum-sunny",
+          ".sns-sum-edge-nature",
+          ".sns-sum-scene",
+        ],
+      },
+      {
+        season: "autumn",
+        prefix: "sns-aut-",
+        expectedSelectors: [
+          ".sns-aut-leaf-cap",
+          ".sns-aut-lights",
+          ".sns-aut-pumpkin",
+          ".sns-aut-sparkles",
+          ".sns-aut-garland",
+          ".sns-aut-warmth",
+          ".sns-aut-amber",
+          ".sns-aut-edge-nature",
+          ".sns-aut-scene",
+        ],
+      },
+    ];
+
+    for (const c of cases) {
+      document.body.innerHTML = `
+        <nav class="navbar" data-seasons="lights">
+          <span class="brand">seasons</span>
+        </nav>
+        <section class="hero"></section>
+        <div class="card" data-seasons="icicles frost frozen"></div>
+        <footer></footer>
+      `;
+
+      const nav = document.querySelector(".navbar")!;
+      const hero = document.querySelector(".hero")!;
+      const card = document.querySelector(".card")!;
+      const footer = document.querySelector("footer")!;
+      for (const [el, w, h] of [
+        [nav, 420, 48],
+        [hero, 800, 220],
+        [card, 320, 140],
+        [footer, 900, 120],
+      ] as const) {
+        Object.defineProperty(el, "getBoundingClientRect", {
+          value: () => ({ width: w, height: h, top: 0, left: 0, right: w, bottom: h }),
+        });
+      }
+
+      const inst = seasons.start({
+        season: c.season,
+        targets: {
+          snowCap: ".navbar",
+          santaHat: ".brand",
+          sparkles: ".hero",
+          edgeNature: "body",
+          scene: "footer",
+        },
+        zIndex: 12,
+      });
+
+      expect(inst.active).toBe(true);
+      expect(inst.season).toBe(c.season);
+      expect(document.head.querySelectorAll("style[data-seasons-style]").length).toBe(1);
+
+      for (const sel of c.expectedSelectors) {
+        const nodes = document.querySelectorAll(sel);
+        expect(nodes.length, `${c.season} missing ${sel}`).toBeGreaterThanOrEqual(1);
+        nodes.forEach((n) => expect(n.getAttribute("aria-hidden")).toBe("true"));
+      }
+
+      inst.stop();
+      expect(inst.active).toBe(false);
+      expect(document.head.querySelectorAll("style[data-seasons-style]").length).toBe(0);
+      for (const sel of c.expectedSelectors) {
+        expect(document.querySelectorAll(sel).length, `${c.season} leaked ${sel}`).toBe(0);
+      }
+      expect((nav as HTMLElement).style.position).toBe("");
+    }
+  });
 });

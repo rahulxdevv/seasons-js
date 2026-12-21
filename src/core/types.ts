@@ -9,6 +9,7 @@ export type TargetInput =
   | undefined;
 
 export interface SeasonTargets {
+  // Unified / Winter effect slots
   snowCap?: TargetInput;
   lights?: TargetInput;
   scene?: TargetInput;
@@ -18,6 +19,24 @@ export interface SeasonTargets {
   santaHat?: TargetInput;
   sparkles?: TargetInput;
   edgeNature?: TargetInput;
+  // Spring semantic aliases
+  petalCap?: TargetInput;
+  vines?: TargetInput;
+  blossoms?: TargetInput;
+  dewy?: TargetInput;
+  flowerCrown?: TargetInput;
+  // Summer semantic aliases
+  waveCap?: TargetInput;
+  bunting?: TargetInput;
+  sunGlow?: TargetInput;
+  sunny?: TargetInput;
+  sunHat?: TargetInput;
+  // Autumn semantic aliases
+  leafCap?: TargetInput;
+  leafGarland?: TargetInput;
+  warmth?: TargetInput;
+  amber?: TargetInput;
+  pumpkin?: TargetInput;
   [effect: string]: TargetInput;
 }
 
@@ -26,8 +45,10 @@ export interface SeasonsOptions {
   season?: string;
   /** CSS selectors or DOM elements mapped to effect names. */
   targets?: SeasonTargets;
-  /** Enable the optional fixed pixel snowfall canvas overlay (defaults to `false`). */
+  /** Enable the optional fixed ambient particle canvas overlay (snowfall/petals/sun motes/leaves; defaults to `false`). */
   snowfall?: boolean;
+  /** Alias for `snowfall` that reads naturally across all seasons. */
+  particles?: boolean;
   /** Colors cycled across string light bulbs. */
   lightColors?: string[];
   /** Base z-index for injected decorations (defaults to `10`). */
