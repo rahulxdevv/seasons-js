@@ -1,6 +1,6 @@
 {
   "name": "seasons-js",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-dependency pixel-art seasonal decorations for any website. Ships with winter effects (snow caps, string lights, icicles, frost, frozen glass, footer scene, falling snow) and a plugin API for adding more seasons.",
   "homepage": "https://github.com/rahulxdevv/seasons-js#readme",
   "bugs": {
