@@ -1,3 +1,4 @@
+export { effectsBySeason } from "./seasons/catalog";
 export { getSeason, listSeasons, registerSeason, seasons, start } from "./core/engine";
 export {
   EXTRAS_CSS,
@@ -27,6 +28,11 @@ export type {
   TargetInput,
 } from "./core/types";
 export {
+  newYearSeason,
+  drySeason,
+  preWinterSeason,
+  diwaliSeason,
+  lunarNewYearSeason,
   autumnSeason,
   christmasSeason,
   halloweenSeason,

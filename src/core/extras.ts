@@ -1,3 +1,4 @@
+import { palettes } from "../seasons/catalog";
 import type { Cleanup, MountContext, NormalizedOptions } from "./types";
 import { mergeUniqueElements } from "./utils";
 
@@ -12,6 +13,11 @@ interface SeasonExtraPalette {
 }
 
 const SEASON_EXTRAS: Record<string, SeasonExtraPalette> = {
+  ...Object.fromEntries(Object.entries(palettes).map(([name, [a,b,c]])=>[name,{
+    label: name.replace(/-/g," ").toUpperCase(),
+    glowA:a, glowB:c, ribbonBg:"linear-gradient(135deg,"+b+","+a+")",
+    ribbonText:"#fff", trailColors:[a,b,c], trailShape:"diamond"
+  }])),
   winter: {
     label: "WINTER",
     glowA: "#7dd3fc",
@@ -82,6 +88,57 @@ function getPalette(season: string): SeasonExtraPalette {
 }
 
 export const EXTRAS_CSS = `
+.sns-crystal {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none !important;
+  user-select: none;
+  box-shadow:
+    inset 0 1px 0 #ffffff98,
+    inset 0 -1px 0 var(--sns-cut),
+    inset 0 0 0 1px var(--sns-cut),
+    inset 0 -4px 7px var(--sns-tint);
+  background:
+    linear-gradient(155deg, #ffffff36 0 22%, transparent 23%) top left / 46px 24px,
+    linear-gradient(325deg, var(--sns-cut) 0 22%, transparent 23%) bottom right / 44px 24px,
+    linear-gradient(180deg, var(--sns-tint), transparent 12px) top / 100% 14px,
+    linear-gradient(0deg, var(--sns-tint), transparent 9px) bottom / 100% 10px;
+  background-repeat: no-repeat;
+}
+.sns-crystal::before, .sns-crystal::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.sns-crystal::before {
+  inset: 0;
+  border-radius: inherit;
+  background:
+    conic-gradient(from 18deg at 0 0, transparent 37deg, #ffffff32 38deg 52deg, transparent 53deg) top left / 27px 15px,
+    conic-gradient(from 196deg at 100% 100%, transparent 34deg, #ffffff30 35deg 50deg, transparent 51deg) bottom right / 29px 17px,
+    linear-gradient(120deg, transparent 40%, #ffffff60 41% 50%, transparent 51%) 5px 2px / 18px 6px,
+    linear-gradient(115deg, transparent 33%, var(--sns-cut) 34% 44%, transparent 45%) right 5px bottom 2px / 24px 6px,
+    linear-gradient(90deg, transparent, #ffffff60, transparent) 15% 2px / 31% 1px,
+    linear-gradient(90deg, transparent, var(--sns-cut), transparent) 85% calc(100% - 2px) / 32% 1px;
+  background-repeat: no-repeat;
+}
+.sns-crystal::after {
+  inset: 0;
+  background: linear-gradient(112deg, transparent 39%, #ffffff12 42%, #ffffff50 48%, transparent 51%, #ffffff29 54%, transparent 57%);
+  mask-image: linear-gradient(180deg, black, #0002 10px, #0002 calc(100% - 10px), black);
+  transform: translateX(-115%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(:hover,:focus-visible) > .sns-crystal:not(.sns-still)::after {
+    animation: sns-crystal-glint .72s ease-out both;
+  }
+}
+@keyframes sns-crystal-glint {
+  to { transform: translateX(115%); }
+}
+
 .sns-border-glow,
 .sns-ribbon,
 .sns-cursor-trail {
@@ -375,7 +432,7 @@ export function mountCursorTrail(
 }
 
 /**
- * Mount shared extra effects (`borderGlow`, `ribbon`, `cursorTrail`) for any season.
+ * Mount shared extra effects (`borderGlow`, `ribbon`, `cursorTrail`, `crystal`) for any season.
  */
 export function mountSharedExtras(
   ctx: MountContext,
@@ -391,10 +448,27 @@ export function mountSharedExtras(
     ctx.resolveTargets(options.targets.ribbon),
     ctx.getDataAttributeTargets("ribbon")
   );
+  const crystals = mergeUniqueElements(
+    ctx.resolveTargets(options.targets.crystal),
+    ctx.getDataAttributeTargets("crystal")
+  );
   const wantsTrail = Boolean(options.raw.cursorTrail);
 
-  if (glowTargets.length > 0 || ribbonTargets.length > 0 || wantsTrail) {
+  if (glowTargets.length > 0 || ribbonTargets.length > 0 || crystals.length > 0 || wantsTrail) {
     cleanups.push(ctx.injectStyles(EXTRAS_CSS));
+  }
+
+  for (const el of crystals) {
+    const { glowA, glowB } = getPalette(options.season);
+    ctx.ensurePositioned(el);
+    const surface = ctx.doc.createElement("span");
+    surface.className = ctx.reducedMotion ? "sns-crystal sns-still" : "sns-crystal";
+    surface.setAttribute("aria-hidden", "true");
+    surface.style.zIndex = String(options.zIndex);
+    surface.style.setProperty("--sns-cut", glowA + "66");
+    surface.style.setProperty("--sns-tint", glowB + "25");
+    el.appendChild(surface);
+    cleanups.push(() => surface.remove());
   }
 
   glowTargets.forEach((el) => {

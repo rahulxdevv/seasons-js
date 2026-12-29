@@ -1,3 +1,4 @@
+import type { Feature } from "../seasons/catalog";
 export type Cleanup = () => void;
 
 export type TargetInput =
@@ -8,7 +9,8 @@ export type TargetInput =
   | null
   | undefined;
 
-export interface SeasonTargets {
+export interface SeasonTargets extends Partial<Record<Feature, TargetInput>> {
+  landscape?: TargetInput;
   // Unified / Winter effect slots
   snowCap?: TargetInput;
   lights?: TargetInput;
@@ -56,6 +58,7 @@ export interface SeasonTargets {
   wet?: TargetInput;
   umbrella?: TargetInput;
   // Shared extra effects (all seasons)
+  crystal?: TargetInput;
   borderGlow?: TargetInput;
   ribbon?: TargetInput;
   [effect: string]: TargetInput;
@@ -64,6 +67,8 @@ export interface SeasonTargets {
 export interface SeasonsOptions {
   /** Season plugin name to mount (defaults to `"winter"`). */
   season?: string;
+  /** Winter cap rendering. Existing configurations keep the classic snow. */
+  snowCapStyle?: "classic" | "drift";
   /** CSS selectors or DOM elements mapped to effect names. */
   targets?: SeasonTargets;
   /** Enable the optional fixed ambient particle canvas overlay (snowfall/petals/sun motes/leaves/bats/rain; defaults to `false`). */

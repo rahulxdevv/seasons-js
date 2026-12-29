@@ -1,3 +1,4 @@
+import { mountFeatures } from "../layers";
 import type { Cleanup, MountContext, NormalizedOptions, Season } from "../../core/types";
 import { mergeUniqueElements } from "../../core/utils";
 import { mountBlossomCorners } from "./blossomCorners";
@@ -16,6 +17,7 @@ export const springSeason: Season = {
   name: "spring",
   mount(ctx: MountContext, options: NormalizedOptions): Cleanup {
     const cleanups: Cleanup[] = [];
+    mountFeatures(ctx, options, "spring");
 
     // Inject the scoped `.sns-spr-` stylesheet once
     cleanups.push(ctx.injectStyles(SPRING_CSS));

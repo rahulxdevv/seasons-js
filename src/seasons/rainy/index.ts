@@ -1,3 +1,4 @@
+import { mountFeatures } from "../layers";
 import type { Cleanup, MountContext, NormalizedOptions, Season } from "../../core/types";
 import { mergeUniqueElements } from "../../core/utils";
 import { mountRainyEdgeNature } from "./edgeNature";
@@ -16,6 +17,7 @@ export const rainySeason: Season = {
   name: "rainy",
   mount(ctx: MountContext, options: NormalizedOptions): Cleanup {
     const cleanups: Cleanup[] = [];
+    mountFeatures(ctx, options, "rainy");
 
     cleanups.push(ctx.injectStyles(RAINY_CSS));
 

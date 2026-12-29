@@ -1,3 +1,4 @@
+import { mountFeatures } from "../layers";
 import type { Cleanup, MountContext, NormalizedOptions, Season } from "../../core/types";
 import { mergeUniqueElements } from "../../core/utils";
 import { mountSummerBunting } from "./bunting";
@@ -23,6 +24,7 @@ export const summerSeason: Season = {
   name: "summer",
   mount(ctx: MountContext, options: NormalizedOptions): Cleanup {
     const cleanups: Cleanup[] = [];
+    mountFeatures(ctx, options, "summer");
 
     cleanups.push(ctx.injectStyles(SUMMER_CSS));
 

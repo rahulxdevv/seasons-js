@@ -1,7 +1,7 @@
 # seasons-js
 
 Zero-dependency pixel-art seasonal decorations for any website.
-Drop in crisp SVG, CSS, and `<canvas>` themes with one function call — featuring **7 built-in seasons** (`winter`, `spring`, `summer`, `autumn`, `halloween`, `christmas`, `rainy`), **3 universal extras** (`borderGlow`, `ribbon`, `cursorTrail`), React support, SSR safety, and a clean plugin API for building your own seasons.
+Drop in crisp SVG, CSS, and `<canvas>` themes with one function call — featuring **12 built-in seasons** (`winter`, `spring`, `summer`, `autumn`, `halloween`, `christmas`, `rainy`, `new-year`, `dry`, `pre-winter`, `diwali`, `lunar-new-year`), **4 universal extras** (`borderGlow`, `ribbon`, `cursorTrail`, `crystal`), React support, SSR safety, and a clean plugin API for building your own seasons.
 
 ## Screenshots
 
@@ -25,10 +25,10 @@ Drop in crisp SVG, CSS, and `<canvas>` themes with one function call — featuri
 
 ## Features
 
-- **7 built-in pixel-art seasons**: `winter`, `spring`, `summer`, `autumn`, `halloween`, `christmas`, and `rainy`.
+- **12 built-in pixel-art seasons**: `winter`, `spring`, `summer`, `autumn`, `halloween`, `christmas`, `rainy`, `new-year`, `dry`, `pre-winter`, `diwali`, and `lunar-new-year`.
 - **Zero dependencies**: Pure TypeScript, inline SVGs, CSS animations, and lightweight DPR-aware `<canvas>` overlays.
 - **Swap seasons with one line**: Unified slot names (`snowCap`, `lights`, `scene`, `icicles`, `frost`, `frozen`, `santaHat`, `sparkles`, `edgeNature`) work across **every** season, plus each season supports its own semantic aliases (`petalCap`, `waveCap`, `leafCap`, `gooCap`, `candyCap`, `rippleCap`, etc.).
-- **Shared extras for every season**: Add animated `borderGlow`, corner diagonal `ribbon` badges, and interactive `cursorTrail` pointer particles to any built-in or custom season.
+- **Shared extras for every season**: Add a faceted `crystal` finish, animated `borderGlow`, corner diagonal `ribbon` badges, and interactive `cursorTrail` pointer particles to any built-in or custom season.
 - **Deterministic & responsive**: Seeded procedural layouts via `seed` plus `ResizeObserver` support so caps, lights, and scenes always fit cleanly.
 - **Accessible & non-blocking**: Every decoration uses `pointer-events: none` and `aria-hidden="true"`, respects `prefers-reduced-motion: reduce`, and cleans up all DOM nodes, styles, observers, listeners, and animation frames on `stop()`.
 - **SSR-safe**: No `window`/`document` reads at import time (safe for Next.js, Remix, Astro, Nuxt, etc.).
@@ -72,7 +72,7 @@ yarn add seasons-js
 import { seasons } from "seasons-js";
 
 const instance = seasons.start({
-  season: "winter", // "winter" | "spring" | "summer" | "autumn" | "halloween" | "christmas" | "rainy"
+  season: "winter", // see seasons.listSeasons()
   targets: {
     snowCap: [".navbar", ".cta"],
     lights: ".navbar",
@@ -181,17 +181,63 @@ Every season supports the unified `winter`-compatible slot names, so switching `
 
 ---
 
+## Optional pixel scenes
+
+The [playground](demo/index.html) focuses on component effects. The illustrated scenes below are available separately. Existing calls keep their original appearance. The new targets only appear when selected. Use `landscape` for a static backdrop, independently of the existing footer `scene`. Give the host its own height, ideally at least 200px for a full scene.
+
+```ts
+import { seasons, effectsBySeason } from "seasons-js";
+
+const instance = seasons.start({
+  season: "winter",
+  targets: { landscape: "#hero", aurora: "#hero", arcticFox: "#hero", scene: "footer" },
+});
+console.log(effectsBySeason.winter); // ["aurora", "arcticFox", "floatingIce"]
+```
+
+The same targets work as HTML tokens, e.g. `<section data-seasons="landscape aurora arctic-fox"></section>`. Use `useDataAttributes: false` to limit discovery to explicit targets.
+
+| Theme | Optional targets |
+| --- | --- |
+| `winter` | `aurora`, `arcticFox`, `floatingIce` |
+| `spring` | `butterflies`, `wisteria`, `rabbits` |
+| `summer` | `kites`, `sailboats`, `oceanWaves` |
+| `autumn` | `migratingBirds`, `squirrels`, `windGusts` |
+| `rainy` | `lightning`, `frogs`, `waterRipples` |
+| `halloween` | `ghosts`, `hauntedMansion`, `spiritFlames` |
+| `christmas` | `flyingSanta`, `giftTrain`, `village` |
+| `new-year` | `fireworks`, `streamers`, `midnightClock` |
+| `dry` | `heatShimmer`, `dustDevils`, `savanna` |
+| `pre-winter` | `morningFog`, `cranes`, `goldenFields` |
+| `diwali` | `diyas`, `rangoli`, `marigolds` |
+| `lunar-new-year` | `lanterns`, `lionDance`, `goldenSparkles` |
+
+The new themes use `snowCap`, `lights`, `scene`, `icicles`, `frost`, `frozen`, `santaHat`, `sparkles`, and `edgeNature` for their themed decorations. For example, `santaHat` places a diya in Diwali and a lantern in Lunar New Year. All new effects use local canvas drawing with no image downloads. Reduced motion keeps the scene still.
+
 ## Shared Extra Effects (All Seasons)
 
 These work across every built-in and custom registered season:
 
 | Effect | `targets` key / Option | `data-seasons` token | Description |
 | --- | --- | --- | --- |
+| **Crystal** | `targets.crystal` | `crystal` | Faceted glass with a seasonal tint and a single glint on hover or keyboard focus. Inherits the host radius. |
 | **Border Glow** | `targets.borderGlow` | `border-glow` | Subtle animated seasonal gradient border glow around cards or CTAs. |
 | **Corner Ribbon** | `targets.ribbon` (+ `ribbonText`) | `ribbon` | Diagonal corner badge tinted for the active season (e.g. `WINTER`, `SPOOKY`, `FESTIVE`). |
 | **Cursor Trail** | `cursorTrail: true` | *(global option)* | Lightweight `<canvas>` pointer trail spawning seasonal sparkles, petals, drops, or embers. |
 
 ---
+
+## Winter drifts
+
+Set `snowCapStyle: "drift"` together with `season: "winter"` and `targets: { snowCap: ".cta" }` to use the playground's layered snow. The same option works with `data-seasons="snow-cap"`. Omit it or use `"classic"` to retain the original cap.
+
+## Crystal buttons
+
+Use `targets: { crystal: ".cta" }` or add the token directly. Pair it with a cap to follow the top curve of a pill button. Keep overflow visible on the button so the cap can extend above its border.
+
+```html
+<button data-seasons="snow-cap crystal" style="border-radius: 999px">Explore</button>
+```
 
 ## Options Reference
 
@@ -269,7 +315,7 @@ npm test
 npm run build
 ```
 
-Open [demo/index.html](demo/index.html) to explore the interactive 7-season playground with live code generation.
+Open [demo/index.html](demo/index.html) to explore the interactive 12-season playground with live code generation.
 
 ## Credits & License
 

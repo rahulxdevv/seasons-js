@@ -1,3 +1,4 @@
+import { builtins } from "../seasons/builtins";
 import { mountSharedExtras } from "./extras";
 import {
   createCleanupBag,
@@ -21,7 +22,8 @@ import {
   resolveTargets,
 } from "./utils";
 
-const registry = new Map<string, Season>();
+// Keep the registry populated even when only start() or the React entry is bundled.
+const registry = new Map<string, Season>(builtins.map(plugin => [plugin.name, plugin]));
 
 /**
  * Register a season plugin so it can be started via `seasons.start({ season: name })`.

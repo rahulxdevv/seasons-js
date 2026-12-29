@@ -1,3 +1,4 @@
+import { mountFeatures } from "../layers";
 import type { Cleanup, MountContext, NormalizedOptions, Season } from "../../core/types";
 import { mergeUniqueElements } from "../../core/utils";
 import { mountHalloweenBats } from "./bats";
@@ -16,6 +17,7 @@ export const halloweenSeason: Season = {
   name: "halloween",
   mount(ctx: MountContext, options: NormalizedOptions): Cleanup {
     const cleanups: Cleanup[] = [];
+    mountFeatures(ctx, options, "halloween");
 
     cleanups.push(ctx.injectStyles(HALLOWEEN_CSS));
 

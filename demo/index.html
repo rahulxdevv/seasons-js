@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>seasons-js — 7 Pixel-Art Seasons Playground</title>
+    <title>seasons-js — 12 Pixel-Art Seasons Playground</title>
     <style>
       :root {
         --bg-elev: rgba(15, 23, 42, 0.84);
@@ -24,7 +24,7 @@
           linear-gradient(180deg, #07101f 0%, #0b162a 55%, #11223d 100%);
       }
 
-      html[data-season="winter"][data-theme="light"] {
+      html[data-theme="light"] {
         --bg-elev: rgba(255, 255, 255, 0.92);
         --card-bg: rgba(255, 255, 255, 0.84);
         --code-bg: rgba(15, 23, 42, 0.94);
@@ -519,8 +519,8 @@
 
       .cards {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 24px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+        gap: 40px 24px;
       }
 
       .card {
@@ -559,7 +559,7 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 18px;
+        gap: 34px 18px;
         padding: 14px 0 8px;
       }
 
@@ -602,6 +602,14 @@
           font-size: 12.5px;
         }
       }
+      .hero {padding:16px 0 30px}
+      .hero .season-picker {margin-bottom:34px}
+      .hero .controls {row-gap:22px}
+      .hero h1 {font-size:clamp(1.65rem,4vw,2.45rem);margin-bottom:20px}
+      .season-picker {display:grid;grid-template-columns:repeat(6,1fr);max-width:940px}
+      .season-tab {padding:9px 4px}
+      @media(max-width:820px){.season-picker{grid-template-columns:repeat(3,1fr)}}
+      @media(max-width:480px){.season-picker{grid-template-columns:repeat(2,1fr)} .season-tab{font-size:12px} main{margin-top:18px}}
     </style>
   </head>
   <body>
@@ -617,14 +625,8 @@
 
     <main>
       <section id="playground" class="hero">
-        <div class="eyebrow">Zero-dependency • 7 Built-in Seasons • Pixel Art</div>
+        <div class="eyebrow">Zero-dependency • 12 Built-in Seasons • Pixel Art</div>
         <h1>Seasonal decorations for any website</h1>
-        <p class="lead">
-          Drop in crisp pixel-art SVG, CSS, and canvas themes with one line of JavaScript.
-          Every decoration is <code>pointer-events: none</code>, <code>aria-hidden</code>,
-          deterministic, and respects <code>prefers-reduced-motion</code>.
-        </p>
-
         <div class="season-picker" role="tablist" aria-label="Select season">
           <button class="season-tab active" data-pick="winter" role="tab" aria-selected="true" type="button">❄ Winter</button>
           <button class="season-tab" data-pick="spring" role="tab" aria-selected="false" type="button">🌸 Spring</button>
@@ -636,10 +638,11 @@
         </div>
 
         <div class="controls">
+          <button id="toggle-crystal" class="ctrl-btn" type="button" aria-pressed="true">Crystal on</button>
           <button id="toggle-active" class="ctrl-btn" type="button">Stop Seasons</button>
           <button id="toggle-particles" class="ctrl-btn" type="button">Disable Snowfall</button>
           <button id="toggle-trail" class="ctrl-btn" type="button">Enable Cursor Trail</button>
-          <button id="toggle-theme" class="ctrl-btn" type="button">Light Mode</button>
+          <button id="toggle-theme" class="ctrl-btn" type="button"><span>Light Mode</span></button>
           <button id="shuffle-seed" class="ctrl-btn" type="button">Seed: 42</button>
         </div>
 
@@ -672,7 +675,7 @@
           <span>Combine effects with <code>targets</code> or HTML <code>data-seasons="..."</code></span>
         </div>
         <div class="cards">
-          <article class="card" data-seasons="snow-cap frost">
+          <article class="card crystal-card" data-seasons="snow-cap frost">
             <span class="tag">snow-cap • frost</span>
             <h3 id="card-1-title">Top Caps &amp; Corners</h3>
             <p id="card-1-desc">
@@ -697,7 +700,7 @@
             <span class="tag">ribbon • border-glow</span>
             <h3>Shared Extras (All Seasons)</h3>
             <p>
-              New universal diagonal corner ribbon badges, animated seasonal border glow frames, and optional interactive cursor trails.
+              Combine a seasonal ribbon with a subtle glow around the border. Turn on the cursor trail to follow your pointer.
             </p>
           </article>
           <article class="card" data-seasons="frozen sparkles">
@@ -707,11 +710,11 @@
               Translucent tinted glass overlay with diagonal sheen sweep plus edge-biased twinkling 4-point sparkles.
             </p>
           </article>
-          <article class="card" data-seasons="snow-cap">
-            <span class="tag">edge-nature • scene</span>
-            <h3>Corners &amp; Footer Scene</h3>
+          <article class="card crystal-card" data-seasons="snow-cap">
+            <span class="tag">snow-cap • crystal</span>
+            <h3>Crystal finish</h3>
             <p>
-              Swaying seasonal corner foliage paired with a deterministic full-width pixel-art footer scene anchored to the bottom of the page.
+              Soft highlights follow the inside of this card. Toggle Crystal above to compare the finish with a plain surface.
             </p>
           </article>
         </div>
@@ -719,7 +722,7 @@
     </main>
 
     <footer id="footer" class="site-footer">
-      <p>Built with <strong>seasons-js</strong> • 7 seasons, zero dependencies, full cleanup on <code>stop()</code>.</p>
+      <p>Built with <strong>seasons-js</strong> • 12 seasons, zero dependencies, full cleanup on <code>stop()</code>.</p>
     </footer>
 
     <script src="./seasons.global.js"></script>
@@ -797,10 +800,45 @@
         },
       };
 
+      const additions = {
+        "new-year": ["New Year", "Confetti", "Clock", "Midnight skyline"],
+        dry: ["Dry Season", "Dust", "Kite", "Savanna"],
+        "pre-winter": ["Pre-winter", "Dew", "Crane", "Rice fields"],
+        diwali: ["Diwali", "Sparks", "Diya", "Festival lamps"],
+        "lunar-new-year": ["Lunar New Year", "Gold", "Lantern", "Lion dance"],
+      };
+      const picker = document.querySelector(".season-picker");
+      for (const [key, [title, particlesLabel, badge, scene]] of Object.entries(additions)) {
+        const tab = picker.firstElementChild.cloneNode(false);
+        tab.classList.remove("active");
+        tab.setAttribute("aria-selected","false");
+        tab.dataset.pick = key;
+        tab.textContent = ({ "new-year": "🎆", dry: "🌾", "pre-winter": "🌫", diwali: "🪔", "lunar-new-year": "🏮" })[key] + " " + title;
+        picker.append(tab);
+        SEASON_META[key] = {
+          brand: title, particlesLabel,
+          buttons: ["Pixel Cap", "Tinted Glass", "Charms", "Border Glow", "String Lights"],
+          cards: [
+            [title + " accents", "Pixel caps and corner stars frame the card. Look for the " + badge.toLowerCase() + " badge on the navigation bar."],
+            ["String lights", "Twinkling lights follow the palette of the selected theme."],
+            ["Charms & " + scene, "Dangling stars hang below this card. Scroll to the footer for the " + scene.toLowerCase() + " scene."],
+          ],
+        };
+      }
       let currentSeason = "winter";
       let active = true;
       let particles = true;
       let cursorTrail = false;
+      let crystal = true;
+      const crystalBtn = document.getElementById("toggle-crystal");
+      const crystalTargets = [".ctrl-btn", "#btn-1", ".crystal-card"];
+      crystalBtn.addEventListener("click", () => {
+        crystal = !crystal;
+        crystalBtn.setAttribute("aria-pressed", String(crystal));
+        crystalBtn.textContent = crystal ? "Crystal on" : "Crystal off";
+        updateCode();
+        if (active) mount();
+      });
       let seed = 42;
       let instance = null;
 
@@ -816,18 +854,14 @@
         liveCode.textContent = `import { seasons } from "seasons-js";
 
 const instance = seasons.start({
-  season: "${currentSeason}",
+  season: "${currentSeason}",${currentSeason === "winter" ? '\n  snowCapStyle: "drift",' : ''}
   targets: {
-    snowCap: [".navbar", ".cta"],
+    snowCap: [".navbar", ".ctrl-btn"],${crystal ? '\n    crystal: ' + JSON.stringify(crystalTargets) + ',' : ''}
     lights: ".navbar",
     santaHat: ".nav-brand",
-    ribbon: ".featured-card",
-    borderGlow: ".featured-card",
-    edgeNature: "body",
-    sparkles: ".hero",
     scene: "footer",
   },
-  particles: ${particles},
+  ${currentSeason === "winter" ? "snowfall" : "particles"}: ${particles},
   cursorTrail: ${cursorTrail},
   seed: ${seed},
 });`;
@@ -860,16 +894,15 @@ const instance = seasons.start({
         if (instance) instance.stop();
         instance = window.seasons.start({
           season: currentSeason,
+          ...(currentSeason === "winter" ? { snowCapStyle: "drift" } : {}),
           targets: {
-            snowCap: [".navbar", ".nav-btn.active", ".ctrl-btn"],
+            ...(crystal ? { crystal: crystalTargets } : {}),
+            snowCap: [".navbar", ".ctrl-btn"],
             lights: ".navbar",
             santaHat: ".nav-brand",
-            edgeNature: "body",
-            sparkles: ".hero",
             scene: "footer",
           },
-          snowfall: particles,
-          particles,
+          ...(currentSeason === "winter" ? { snowfall: particles } : { particles }),
           cursorTrail,
           seed,
           zIndex: 10,
@@ -878,6 +911,7 @@ const instance = seasons.start({
 
       document.querySelectorAll(".season-tab").forEach((tab) => {
         tab.addEventListener("click", () => {
+          if (tab.dataset.pick === currentSeason) return;
           currentSeason = tab.getAttribute("data-pick");
           document.querySelectorAll(".season-tab").forEach((t) => {
             const selected = t === tab;
@@ -892,8 +926,8 @@ const instance = seasons.start({
       activeBtn.addEventListener("click", () => {
         active = !active;
         if (active) {
-          mount();
           activeBtn.textContent = "Stop Seasons";
+          mount();
         } else {
           if (instance) instance.stop();
           activeBtn.textContent = "Start Seasons";
@@ -916,7 +950,7 @@ const instance = seasons.start({
         const html = document.documentElement;
         const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
         html.setAttribute("data-theme", next);
-        themeBtn.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+        themeBtn.querySelector("span").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
       });
 
       seedBtn.addEventListener("click", () => {

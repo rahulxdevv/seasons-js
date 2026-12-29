@@ -1,3 +1,5 @@
+import { mountContour } from "../contour";
+import { mountFeatures } from "../layers";
 import type { Cleanup, MountContext, NormalizedOptions, Season } from "../../core/types";
 import { mergeUniqueElements } from "../../core/utils";
 import { mountEdgeNature } from "./edgeNature";
@@ -16,6 +18,7 @@ export const winterSeason: Season = {
   name: "winter",
   mount(ctx: MountContext, options: NormalizedOptions): Cleanup {
     const cleanups: Cleanup[] = [];
+    mountFeatures(ctx, options, "winter");
 
     // Inject the single scoped `.sns-` stylesheet once
     cleanups.push(ctx.injectStyles(WINTER_CSS));
@@ -58,7 +61,11 @@ export const winterSeason: Season = {
     );
 
     snowCapTargets.forEach((el, idx) => {
-      cleanups.push(mountSnowCap(ctx, el, options.zIndex, idx));
+      if (options.raw.snowCapStyle === "drift") {
+        mountContour(ctx, el, "winter", idx, options.zIndex);
+      } else {
+        cleanups.push(mountSnowCap(ctx, el, options.zIndex, idx));
+      }
     });
 
     lightTargets.forEach((el, idx) => {

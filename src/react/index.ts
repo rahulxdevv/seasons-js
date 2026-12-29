@@ -18,19 +18,18 @@ export function useSeasons(options: SeasonsOptions = {}, enabled = true): void {
   const key = JSON.stringify({
     season: options.season ?? "winter",
     snowfall: Boolean(options.snowfall),
+    snowCapStyle: options.snowCapStyle,
     zIndex: options.zIndex ?? 10,
     seed: options.seed ?? 42,
     useDataAttributes: options.useDataAttributes !== false,
     lightColors: options.lightColors ?? null,
-    snowCap: typeof options.targets?.snowCap === "string" ? options.targets.snowCap : undefined,
-    lights: typeof options.targets?.lights === "string" ? options.targets.lights : undefined,
-    scene: typeof options.targets?.scene === "string" ? options.targets.scene : undefined,
-    icicles: typeof options.targets?.icicles === "string" ? options.targets.icicles : undefined,
-    frost: typeof options.targets?.frost === "string" ? options.targets.frost : undefined,
-    frozen: typeof options.targets?.frozen === "string" ? options.targets.frozen : undefined,
-    santaHat: typeof options.targets?.santaHat === "string" ? options.targets.santaHat : undefined,
-    sparkles: typeof options.targets?.sparkles === "string" ? options.targets.sparkles : undefined,
-    edgeNature: typeof options.targets?.edgeNature === "string" ? options.targets.edgeNature : undefined,
+    particles: options.particles,
+    cursorTrail: options.cursorTrail,
+    ribbonText: options.ribbonText,
+    targets: Object.entries(options.targets ?? {}).map(([key, value]) => [
+      key, Array.isArray(value) ? value.filter(item => typeof item === "string")
+        : typeof value === "string" ? value : undefined,
+    ]),
   });
 
   useEffect(() => {
